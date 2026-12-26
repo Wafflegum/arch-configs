@@ -24,4 +24,5 @@ cd "$BACKUPDIR"
 git add -A
 git diff --cached --quiet && { echo "No changes"; exit 0; }
 git commit -qm "Backup $(date '+%Y-%m-%d %H:%M')"
+git push -u origin main
 echo "Backup committed"
