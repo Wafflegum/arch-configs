@@ -40,11 +40,13 @@
 		"transition-left-to-right": true
         },
 	"modules": [
-		"temperature",		
+		"temperature",
 		"cpu",
 		"power-profiles-daemon",	
 		"memory",
+        "custom/separator#blank_2",
 		"disk",
+        "custom/separator#blank_2",
 	]
 },
 "group/laptop": {
@@ -63,6 +65,7 @@
         },
 	"modules": [
 		"pulseaudio",
+		"custom/separator#blank_2",
 		"pulseaudio#microphone",
 	]
 },

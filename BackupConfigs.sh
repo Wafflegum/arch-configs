@@ -1,30 +1,27 @@
 #!/bin/bash
+set -e
 
 BACKUPDIR="$HOME/backup/arch-configs"
 WALLPAPERDIR="$HOME/Pictures/wallpapers"
+CONFIGS="hypr nvim wofi wlogout waybar kitty wal swaync swappy nwg-look fastfetch"
 
-# Create backup directory
 mkdir -p "$BACKUPDIR"
 
-# Copy configs
-cp -r "$HOME/.config/hypr" "$BACKUPDIR/"
-cp -r "$HOME/.config/nvim" "$BACKUPDIR/"
-cp -r "$HOME/.config/wofi" "$BACKUPDIR/"
-cp -r "$HOME/.config/wlogout" "$BACKUPDIR/"
-cp -r "$HOME/.config/waybar" "$BACKUPDIR/"
-cp -r "$HOME/.config/kitty" "$BACKUPDIR/"
-cp -r "$HOME/.config/wal" "$BACKUPDIR/"
-cp -r "$HOME/.config/swaync" "$BACKUPDIR/"
-cp -r "$HOME/.config/swappy" "$BACKUPDIR/"
-cp -r "$HOME/.config/nwg-look" "$BACKUPDIR/"
-cp -r "$HOME/.config/fastfetch" "$BACKUPDIR/"
+# rm first: plain cp -r would nest hypr/hypr on reruns and keep deleted files
+for c in $CONFIGS; do
+	rm -rf "${BACKUPDIR:?}/$c"
+	cp -r "$HOME/.config/$c" "$BACKUPDIR/$c"
+done
 
-# Copy wallpapers if exists
 if [ -d "$WALLPAPERDIR" ]; then
-	cp -r "$WALLPAPERDIR" "$BACKUPDIR/" && \
-	echo "Wallpaper backup successful"
+	rm -rf "$BACKUPDIR/wallpapers"
+	cp -r "$WALLPAPERDIR" "$BACKUPDIR/wallpapers"
 else
 	echo "Wallpaper directory not found"
 fi
 
-echo "Backup complete"
+cd "$BACKUPDIR"
+git add -A
+git diff --cached --quiet && { echo "No changes"; exit 0; }
+git commit -qm "Backup $(date '+%Y-%m-%d %H:%M')"
+echo "Backup committed"

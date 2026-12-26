@@ -98,12 +98,6 @@ vim.g.have_nerd_font = false
 -- NOTE: You can change these options as you wish!
 --  For more options, you can see `:help option-list`
 
--- Make line numbers default
-vim.o.number = true
--- You can also add relative line numbers, to help with jumping.
---  Experiment for yourself to see if you like it!
--- vim.o.relativenumber = true
-
 -- Enable mouse mode, can be useful for resizing splits for example!
 vim.o.mouse = "a"
 
@@ -185,10 +179,10 @@ vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open diagn
 vim.keymap.set("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
 
 -- TIP: Disable arrow keys in normal mode
--- vim.keymap.set('n', '<left>', '<cmd>echo "Use h to move!!"<CR>')
--- vim.keymap.set('n', '<right>', '<cmd>echo "Use l to move!!"<CR>')
--- vim.keymap.set('n', '<up>', '<cmd>echo "Use k to move!!"<CR>')
--- vim.keymap.set('n', '<down>', '<cmd>echo "Use j to move!!"<CR>')
+vim.keymap.set("n", "<left>", '<cmd>echo "Use h to move!!"<CR>')
+vim.keymap.set("n", "<right>", '<cmd>echo "Use l to move!!"<CR>')
+vim.keymap.set("n", "<up>", '<cmd>echo "Use k to move!!"<CR>')
+vim.keymap.set("n", "<down>", '<cmd>echo "Use j to move!!"<CR>')
 
 -- Keybinds to make split navigation easier.
 --  Use CTRL+<hjkl> to switch between windows
@@ -210,17 +204,33 @@ vim.keymap.set("n", "<leader>e", ":Neotree toggle<CR>", { desc = "Toggle Neo-tre
 vim.keymap.set("n", "<C-1>", "<C-w>h", { desc = "Move to Neo-tree" })
 vim.keymap.set("n", "<C-2>", "<C-w>l", { desc = "Move to editor" })
 
--- Waffle keybinds
-vim.keymap.set("n", "<leader>tn", ":tabnew<CR>", { desc = "New code tab" })
-vim.keymap.set(
-	"n",
-	"<leader>cpp",
-	":w<CR>:!mkdir -p %:h/output && g++ % -o %:h/output/%:t:r && %:h/output/%:t:r<CR>",
-	{ desc = "Build and run c++" }
-)
-vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename)
-vim.g.user_emmet_leader_key = "<C-e>"
+-- Waffle configs
+vim.opt.foldmethod = "marker"
+vim.opt.autoread = true
+vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold" }, {
+	command = "checktime",
+})
+require("custom.keymaps")
 
+-- treesitter highlighting for every filetype
+vim.api.nvim_create_autocmd("FileType", {
+	callback = function()
+		pcall(vim.treesitter.start)
+	end,
+})
+
+-- marker folding specifically for css/scss
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = { "css", "scss" },
+	callback = function()
+		vim.opt_local.foldmethod = "marker"
+	end,
+})
+
+highlight = { enable = true }
+vim.treesitter.language.register("javascript", "javascriptreact")
+
+--
 -- Waffle settings
 vim.opt.expandtab = false -- Use tab characters instead of spaces
 vim.opt.tabstop = 4 -- A tab character covers 4 spaces
@@ -230,6 +240,11 @@ vim.opt.autoindent = true -- Copy indent from the previous line
 vim.opt.smartindent = true -- Smarter autoindent for languages like C
 vim.opt.termguicolors = false
 vim.o.guifont = "Nerd Font Mono:h12:#e-subpixelantialias"
+
+vim.o.number = true
+-- You can also add relative line numbers, to help with jumping.
+--  Experiment for yourself to see if you like it!
+vim.o.relativenumber = true
 
 vim.g.user_emmet_settings = {
 	javascript = {
@@ -303,68 +318,100 @@ require("lazy").setup({
 	-- See `:help gitsigns` to understand what the configuration keys do
 
 	-- Waffle Plugins
-	-- "rebelot/kanagawa.nvim",
-	-- "clangd/clangd",
-	-- { -- Adds git related signs to the gutter, as well as utilities for managing changes
-	-- 	"lewis6991/gitsigns.nvim",
-	-- 	opts = {
-	-- 		signs = {
-	-- 			add = { text = "+" },
-	-- 			change = { text = "~" },
-	-- 			delete = { text = "_" },
-	-- 			topdelete = { text = "‾" },
-	-- 			changedelete = { text = "~" },
-	-- 		},
-	-- 	},
-	-- },
-	-- {
-	-- 	"NMAC427/guess-indent.nvim", -- Detect tabstop and shiftwidth automatically
+	"rebelot/kanagawa.nvim",
+	"rose-pine/neovim",
+	"clangd/clangd",
+	"Hoffs/omnisharp-extended-lsp.nvim",
+	{ -- Adds git related signs to the gutter, as well as utilities for managing changes
+		"lewis6991/gitsigns.nvim",
+		opts = {
+			signs = {
+				add = { text = "+" },
+				change = { text = "~" },
+				delete = { text = "_" },
+				topdelete = { text = "‾" },
+				changedelete = { text = "~" },
+			},
+		},
+	},
+	{
+		"NMAC427/guess-indent.nvim", -- Detect tabstop and shiftwidth automatically
 
-	-- 	config = {
-	-- 		auto_cmd = true, -- Set to false to disable automatic execution
-	-- 		override_editorconfig = false, -- Set to true to override settings set by .editorconfig
-	-- 		filetype_exclude = { -- A list of filetypes for which the auto command gets disabled
-	-- 			"netrw",
-	-- 			"tutor",
-	-- 		},
-	-- 		buftype_exclude = { -- A list of buffer types for which the auto command gets disabled
-	-- 			"help",
-	-- 			"nofile",
-	-- 			"terminal",
-	-- 			"prompt",
-	-- 		},
-	-- 		on_tab_options = { -- A table of vim options when tabs are detected
-	-- 			["expandtab"] = true,
-	-- 		},
-	-- 		on_space_options = { -- A table of vim options when spaces are detected
-	-- 			["expandtab"] = false,
-	-- 			["tabstop"] = "detected", -- If the option value is 'detected', The value is set to the automatically detected indent size.
-	-- 			["softtabstop"] = "detected",
-	-- 			["shiftwidth"] = "detected",
-	-- 		},
-	-- 	},
-	-- },
-	-- {
-	-- 	"uga-rosa/ccc.nvim",
-	-- 	config = {
-	-- 		highlighter = {
-	-- 			auto_enable = true,
-	-- 			lsp = true,
-	-- 		}
-	-- 	}
-	-- },
-	-- {
-	-- 	"mattn/emmet-vim",
-	-- 	ft = { "html", "css", "javascriptreact", "typescriptreact" },
-	-- },
+		config = {
+			auto_cmd = true, -- Set to false to disable automatic execution
+			override_editorconfig = false, -- Set to true to override settings set by .editorconfig
+			filetype_exclude = { -- A list of filetypes for which the auto command gets disabled
+				"netrw",
+				"tutor",
+			},
+			buftype_exclude = { -- A list of buffer types for which the auto command gets disabled
+				"help",
+				"nofile",
+				"terminal",
+				"prompt",
+			},
+			on_tab_options = { -- A table of vim options when tabs are detected
+				["expandtab"] = true,
+			},
+			on_space_options = { -- A table of vim options when spaces are detected
+				["expandtab"] = false,
+				["tabstop"] = "detected", -- If the option value is 'detected', The value is set to the automatically detected indent size.
+				["softtabstop"] = "detected",
+				["shiftwidth"] = "detected",
+			},
+		},
+	},
+	{
+		"mattn/emmet-vim",
+		ft = { "html", "css", "javascriptreact", "typescriptreact" },
+	},
+	{
+		"folke/persistence.nvim",
+		event = "BufReadPre",
+		opts = {},
+		keys = {
+			{
+				"<leader>qs",
+				function()
+					require("persistence").load()
+				end,
+				desc = "Restore session",
+			},
+			{
+				"<leader>qS",
+				function()
+					require("persistence").select()
+				end,
+				desc = "Select session to restore",
+			},
+			{
+				"<leader>ql",
+				function()
+					require("persistence").load({ last = true })
+				end,
+				desc = "Restore last session",
+			},
+			{
+				"<leader>qd",
+				function()
+					require("persistence").stop()
+				end,
+				desc = "Don't save current session",
+			},
+		},
+	},
 
-	-- {
-	-- 	"startup-nvim/startup.nvim",
-	-- 	dependencies = { "nvim-telescope/telescope.nvim", "nvim-lua/plenary.nvim", "nvim-telescope/telescope-file-browser.nvim" },
-	-- 	config = function()
-	-- 		require "startup".setup()
-	-- 	end
-	-- },
+	{
+		"startup-nvim/startup.nvim",
+		dependencies = {
+			"nvim-telescope/telescope.nvim",
+			"nvim-lua/plenary.nvim",
+			"nvim-telescope/telescope-file-browser.nvim",
+		},
+		config = function()
+			require("startup").setup()
+		end,
+	},
 
 	-- NOTE: Plugins can also be configured to run Lua code when they are loaded.
 	--
@@ -777,7 +824,6 @@ require("lazy").setup({
 				-- But for many setups, the LSP (`ts_ls`) will work just fine
 				-- ts_ls = {},
 				--
-
 				cssls = {},
 
 				lua_ls = {
@@ -791,6 +837,18 @@ require("lazy").setup({
 							},
 							-- You can toggle below to ignore Lua_LS's noisy `missing-fields` warnings
 							-- diagnostics = { disable = { 'missing-fields' } },
+						},
+					},
+				},
+
+				omnisharp = {
+					settings = {
+						RoslynExtensionsOptions = {
+							EnableAnalyzersSupport = true,
+							EnableImportCompletion = true,
+						},
+						FormattingOptions = {
+							EnableEditorConfigSupport = true,
 						},
 					},
 				},
@@ -816,7 +874,10 @@ require("lazy").setup({
 			require("mason-tool-installer").setup({ ensure_installed = ensure_installed })
 
 			require("mason-lspconfig").setup({
-				ensure_installed = {}, -- explicitly set to an empty table (Kickstart populates installs via mason-tool-installer)
+				ensure_installed = {
+					"omnisharp",
+					"emmet_language_server",
+				}, -- explicitly set to an empty table (Kickstart populates installs via mason-tool-installer)
 				automatic_installation = false,
 				handlers = {
 					function(server_name)
@@ -869,6 +930,17 @@ require("lazy").setup({
 				--
 				-- You can use 'stop_after_first' to run the first available formatter from the list
 				-- javascript = { "prettierd", "prettier", stop_after_first = true },
+				javascript = { "prettier" },
+				javascriptreact = { "prettier" },
+				typescript = { "prettier" },
+				typescriptreact = { "prettier" },
+				html = { "prettier" },
+				css = { "prettier" },
+				scss = { "prettier" },
+				json = { "prettier" },
+				jsonc = { "prettier" },
+				yaml = { "prettier" },
+				markdown = { "prettier" },
 			},
 		},
 	},
@@ -932,6 +1004,9 @@ require("lazy").setup({
 				--
 				-- See :h blink-cmp-config-keymap for defining your own keymap
 				preset = "default",
+
+				["<Tab>"] = { "fallback" },
+				["<S-Tab>"] = { "fallback" },
 
 				-- For more advanced Luasnip keymaps (e.g. selecting choice nodes, expansion) see:
 				--    https://github.com/L3MON4D3/LuaSnip?tab=readme-ov-file#keymaps
@@ -1042,11 +1117,13 @@ require("lazy").setup({
 	},
 	{ -- Highlight, edit, and navigate code
 		"nvim-treesitter/nvim-treesitter",
+		branch = "main",
 		build = ":TSUpdate",
-		main = "nvim-treesitter.configs", -- Sets main module to use for opts
-		-- [[ Configure Treesitter ]] See `:help nvim-treesitter`
-		opts = {
-			ensure_installed = {
+		config = function()
+			local ts = require("nvim-treesitter")
+			ts.setup()
+
+			local langs = {
 				"bash",
 				"c",
 				"diff",
@@ -1058,22 +1135,21 @@ require("lazy").setup({
 				"query",
 				"vim",
 				"vimdoc",
-			},
-			-- Autoinstall languages that are not installed
-			auto_install = true,
-			highlight = {
-				enable = true,
-				-- Some languages depend on vim's regex highlighting system (such as Ruby) for indent rules.
-				--  If you are experiencing weird indenting issues, add the language to
-				--  the list of additional_vim_regex_highlighting and disabled languages for indent.
-				additional_vim_regex_highlighting = { "ruby" },
-			},
-			indent = { enable = false, disable = { "ruby" } },
-		},
+			}
+
+			ts.install(langs)
+
+			vim.api.nvim_create_autocmd("FileType", {
+				pattern = langs,
+				callback = function()
+					vim.treesitter.start()
+				end,
+			})
+		end,
 		-- There are additional nvim-treesitter modules that you can use to interact
 		-- with nvim-treesitter. You should go explore a few and see what interests you:
 		--
-		--    - Incremental selection: Included, see `:help nvim-treesitter-incremental-selection-mod`
+		--    - Incremental selection: :help nvim-treesitter-incremental-selection-mod
 		--    - Show your current context: https://github.com/nvim-treesitter/nvim-treesitter-context
 		--    - Treesitter + textobjects: https://github.com/nvim-treesitter/nvim-treesitter-textobjects
 	},

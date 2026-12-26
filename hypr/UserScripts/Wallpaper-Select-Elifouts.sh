@@ -7,12 +7,12 @@ menu() {
 main() {
     choice=$(menu | wofi -c ~/.config/wofi/wallpaper -s ~/.config/wofi/style-wallpaper.css --show dmenu --prompt "Select Wallpaper" -n)
     selected_wallpaper=$(echo "$choice" | sed 's/^img://')
-    swww img "$selected_wallpaper" --transition-type any --transition-fps 60 --transition-duration .5 --resize crop 
+    awww img "$selected_wallpaper" --transition-type any --transition-fps 60 --transition-duration .5 --resize crop 
     
     # wal --theme "$selected_wallpaper" -n
     # wal -i $selected_wallpaper
     # wal -i $selected_wallpaper -s 0.25 -n -b 010101
-    wal -i $selected_wallpaper --saturate 0.5 -n -b 010101
+    wal -i $selected_wallpaper --saturate 0.35 -n -b 010101
 	wallust run $selected_wallpaper
 
     hyprctl reload
