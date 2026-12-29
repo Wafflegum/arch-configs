@@ -14,6 +14,7 @@ main() {
     # wal -i $selected_wallpaper -s 0.25 -n -b 010101
     wal -i $selected_wallpaper --saturate 0.35 -n -b 010101
 	wallust run $selected_wallpaper
+	~/.config/wallust/terminal.py $selected_wallpaper
 
     hyprctl reload
     pkill waybar && waybar &

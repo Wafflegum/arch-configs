@@ -661,7 +661,7 @@ hl.window_rule({
     match = {
         tag = "terminal*",
     },
-    opacity = "0.8 0.7",
+    opacity = "1.0 1.0",
 })
 
 hl.window_rule({
@@ -697,6 +697,22 @@ hl.window_rule({
         tag = "file-manager*",
     },
     opacity = "0.9 0.8",
+})
+
+-- Thunar draws its own translucency to match kitty (gtk-3.0/term.css)
+hl.window_rule({
+    match = {
+        class = "^([Tt]hunar)$",
+    },
+    opacity = "1.0 1.0",
+})
+
+-- its copy/move window is opaque in GTK, so the glass comes from here
+hl.window_rule({
+    match = {
+        title = "^File Operation Progress$",
+    },
+    opacity = "0.85 0.85",
 })
 
 hl.window_rule({
@@ -854,3 +870,14 @@ hl.layer_rule({
 
 -- ROFI runs as a normal (XWayland) window: size comes from its theme, position from here
 hl.window_rule({ match = { class = "^Rofi$" }, float = true, center = true, stay_focused = true })
+
+-- frosted waybar tooltips
+hl.layer_rule({ match = { namespace = "waybar" }, blur_popups = true, ignore_alpha = 0.3 })
+
+-- Disk Usage Analyzer: solid, its transparency showed unblurred windows behind it
+hl.window_rule({
+    match = {
+        class = "^(org\\.gnome\\.baobab)$",
+    },
+    opacity = "1.0 override 1.0 override",
+})

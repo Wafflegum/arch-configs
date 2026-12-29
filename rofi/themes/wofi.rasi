@@ -1,5 +1,5 @@
 /* Port of ~/.config/wofi/style.css + wofi/config. Colors come from pywal. */
-@import "~/.cache/wal/colors-wofi.rasi"
+@import "~/.config/rofi/wallust/colors-wofi.rasi"
 
 configuration { show-icons: true; }
 

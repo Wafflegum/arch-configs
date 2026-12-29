@@ -1,3 +1,91 @@
-@import '../../.cache/wal/colors-waybar.css';
-@import 'themes/nova-dark/notifications.css';
-@import 'themes/nova-dark/central_control.css';
+/* Matches waybar + wofi. Colors: wallust (templates/colors-desktop.css).
+   Old theme: style.css.bak + themes/nova-dark */
+@import url('/home/wafflegum/.config/waybar/wallust/colors-desktop.css');
+
+@define-color text   @color7;              /* waybar text */
+@define-color accent @color9;              /* waybar hover, wofi accent */
+@define-color border @color6;              /* Hyprland border */
+@define-color panel  alpha(@background, .6);     /* glass, like waybar */
+@define-color inset  alpha(@foreground, .06);    /* frosted card */
+@define-color lift   alpha(@foreground, .14);    /* hover */
+
+* {
+    all: unset;
+    font-family: "CodeNewRoman Nerd Font Propo";
+    font-size: 15px;
+    color: @text;
+    transition: background-color .25s ease, color .3s ease;
+}
+
+.blank-window, .floating-notifications { background: transparent; }
+
+.control-center,
+.floating-notifications .notification-row .notification-background .notification {
+    background: @panel;
+    border: 2px solid @border;
+    border-radius: 10px;
+    box-shadow: 0 0 2px rgba(0, 0, 0, .6);
+}
+.control-center { margin: 10px; padding: 10px; }
+.floating-notifications .notification-row .notification-background { margin: 5px 10px; }
+.control-center .notification-row .notification-background { margin: 4px 0; }
+.control-center .notification-row .notification-background .notification {
+    background: @inset;
+    border: 1px solid alpha(@foreground, .1);
+    border-radius: 12px;
+}
+.notification-row .notification-background .notification.critical { border: 2px solid @color1; }
+
+.notification-content { padding: 14px; }
+.image { margin-right: 12px; border-radius: 8px; }
+.summary { font-weight: bold; color: @foreground; }
+.body, .time { font-size: 14px; }
+.time { margin-right: 24px; }
+
+.notification-action { margin: 6px; min-height: 2.4em; }
+.notification-action > button,
+.close-button,
+.widget-title > button,
+.notification-group-collapse-button,
+.notification-group-close-all-button {
+    background: @inset;
+    border-radius: 12px;
+    padding: 6px 12px;
+}
+.close-button { margin: 8px; padding: 2px; }
+.notification-action > button:hover,
+.close-button:hover,
+.widget-title > button:hover,
+.notification-group-collapse-button:hover,
+.notification-group-close-all-button:hover {
+    background: @lift;
+    color: @accent;
+}
+.notification-group-headers, .notification-group-icon { font-weight: bold; }
+
+.widget-title, .widget-dnd, .widget-buttons-grid, .widget-mpris { margin: 6px; }
+.widget-title { font-weight: bold; }
+
+.widget-dnd > switch { background: @inset; border-radius: 12px; padding: 2px; }
+.widget-dnd > switch:checked { background: @accent; }
+.widget-dnd > switch slider { background: @text; border-radius: 10px; min-width: 20px; min-height: 20px; }
+
+.widget-buttons-grid { background: @inset; border-radius: 12px; padding: 6px; }
+.widget-buttons-grid > flowbox > flowboxchild > button { padding: 8px 14px; border-radius: 12px; }
+.widget-buttons-grid > flowbox > flowboxchild > button:hover { background: @lift; color: @accent; }
+
+.widget-mpris-player { background: @inset; border-radius: 12px; padding: 10px; }
+.widget-mpris-player button:hover { color: @accent; }
+.widget-mpris-title { font-weight: bold; }
+.widget-mpris-album-art { border-radius: 10px; }
+.mpris-background { opacity: 0; }
+
+trough { background: @inset; border-radius: 12px; min-height: 6px; }
+progress, highlight { background: @accent; border-radius: 12px; }
+
+
+/* GTK asks the compositor for blur only where CSS asks for it */
+.control-center,
+.floating-notifications .notification-row .notification-background .notification {
+    backdrop-filter: blur(20px);
+}

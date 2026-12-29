@@ -1,0 +1,7 @@
+* {
+    wofi-text:     #E0DCD6;
+    wofi-fg:       #E0DCD6;
+    wofi-accent:   #8A7C68;
+    wofi-bg-input: #0909091F;
+    wofi-bg-sel:   #09090933;
+}

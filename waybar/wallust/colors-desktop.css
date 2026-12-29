@@ -1,0 +1,11 @@
+/* Shared by waybar, wofi, swaync. Roles keep the old pywal names. */
+@define-color foreground #E0DCD6;
+@define-color background #090909;
+@define-color cursor #E0DCD6;
+@define-color color1 #574E42;
+@define-color color6 #7D7468;   /* = Hyprland active border */
+@define-color color7 #CAC4BC;
+@define-color color8 #8E8A84;
+@define-color color9 #8A7C68;
+@define-color color10 #746958;
+@define-color color12 #A79B8B;
