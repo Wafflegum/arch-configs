@@ -16,7 +16,7 @@ fi
 
 while true; do
     result=$(
-        rofi -i -dmenu \
+        rofi -x11 -normal-window -i -dmenu \
             -kb-custom-1 "Control-Delete" \
             -kb-custom-2 "Alt-Delete" \
             -config $rofi_theme < <(cliphist list) \

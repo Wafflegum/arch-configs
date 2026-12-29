@@ -1,0 +1,4 @@
+/* Shared by every config-*.rasi; the theme selector rewrites the @theme line. */
+@import "~/.config/rofi/0-shared-fonts.rasi"
+
+@theme "~/.config/rofi/themes/wofi.rasi"

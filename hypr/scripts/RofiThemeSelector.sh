@@ -59,7 +59,7 @@ add_theme_to_config() {
 
 # Main function
 main() {
-    choice=$(menu | rofi rofi -dmenu -i -config $rofi_theme)
+    choice=$(menu | rofi rofi -x11 -normal-window -dmenu -i -config $rofi_theme)
 
     if [[ -z "$choice" ]]; then
         exit 0

@@ -1,0 +1,62 @@
+/* Port of ~/.config/wofi/style.css + wofi/config. Colors come from pywal. */
+@import "~/.cache/wal/colors-wofi.rasi"
+
+configuration { show-icons: true; }
+
+* {
+    font:             "CodeNewRoman Nerd Font Mono 18px";
+    background-color: transparent;
+    text-color:       @wofi-text;
+    margin:           0;
+    padding:          0;
+    spacing:          0;
+    border:           0;
+}
+
+window {
+    width:            500px;
+    height:           400px;
+    padding:          20px;
+    background-color: #8080800D;
+}
+
+inputbar {
+    children:         [ textbox-search, entry ];
+    margin:           20px 20px 0;
+    padding:          20px;
+    spacing:          10px;
+    border-radius:    27px;
+    background-color: @wofi-bg-input;
+}
+
+textbox-search {
+    expand:     false;
+    str:        "󰍉";
+    text-color: @wofi-accent;
+}
+
+entry { placeholder: "Search"; placeholder-color: @wofi-text; }
+
+message, listview { padding: 30px; }
+
+listview {
+    columns:      1;
+    fixed-height: false;
+    scrollbar:    false;
+}
+
+element {
+    padding:       10px;
+    spacing:       10px;
+    border-radius: 14px;
+}
+
+element selected {
+    background-color: @wofi-bg-sel;
+    text-color:       @wofi-fg;
+}
+
+element-icon { size: 32px; }
+
+element-text { text-color: inherit; vertical-align: 0.5; highlight: none; }
+

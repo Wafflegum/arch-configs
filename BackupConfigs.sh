@@ -3,7 +3,7 @@ set -e
 
 BACKUPDIR="$HOME/backup/arch-configs"
 WALLPAPERDIR="$HOME/Pictures/wallpapers"
-CONFIGS="hypr nvim wofi wlogout waybar kitty wal swaync swappy nwg-look fastfetch"
+CONFIGS="hypr nvim wofi wlogout waybar kitty wal swaync swappy nwg-look fastfetch rofi"
 
 mkdir -p "$BACKUPDIR"
 

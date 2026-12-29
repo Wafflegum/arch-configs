@@ -58,7 +58,7 @@
 	"custom/arch": {
 		"format":" ",
 		"tooltip": false,
-		"on-click": "rofi -show drun"
+		"on-click": "rofi -x11 -normal-window -show drun"
 	},
 	"clock#forest": {
 		//"format": "{:%A %d.%m.%Y - %H:%M}",

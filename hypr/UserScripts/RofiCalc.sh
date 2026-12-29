@@ -14,7 +14,7 @@ fi
 
 while true; do
     result=$(
-        rofi -i -dmenu \
+        rofi -x11 -normal-window -i -dmenu \
             -config $rofi_theme \
             -mesg "$result      =    $calc_result"
     )

@@ -169,7 +169,7 @@ Please update your config file if you have local modifications.</span>"""
         then
             THEME_FLAG="-theme ${themes[${SELECTED}]}"
         fi
-        RES=$( create_theme_list | ${ROFI} ${THEME_FLAG} ${MORE_FLAGS[@]} -cycle -selected-row "${SELECTED}" -mesg "${MESG}")
+        RES=$( create_theme_list | ${ROFI} -x11 -normal-window ${THEME_FLAG} ${MORE_FLAGS[@]} -cycle -selected-row "${SELECTED}" -mesg "${MESG}")
         RTR=$?
         if [ "${RTR}" = 10 ]
         then
@@ -199,7 +199,7 @@ find_themes
 ##
 if [ ${#themes[@]} = 0 ]
 then
-    ${ROFI} -e "No themes found."
+    ${ROFI} -x11 -normal-window -e "No themes found."
     exit 0
 fi
 

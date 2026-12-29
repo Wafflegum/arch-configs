@@ -49,7 +49,7 @@ play_local_music() {
   populate_local_music
 
   # Prompt the user to select a song
-  choice=$(printf "%s\n" "${filenames[@]}" | rofi -i -dmenu -config $rofi_theme)
+  choice=$(printf "%s\n" "${filenames[@]}" | rofi -x11 -normal-window -i -dmenu -config $rofi_theme)
 
   if [ -z "$choice" ]; then
     exit 1
@@ -85,7 +85,7 @@ shuffle_local_music() {
 play_online_music() {
   choice=$(for online in "${!online_music[@]}"; do
       echo "$online"
-    done | sort | rofi -i -dmenu -config "$rofi_theme")
+    done | sort | rofi -x11 -normal-window -i -dmenu -config "$rofi_theme")
 
   if [ -z "$choice" ]; then
     exit 1
@@ -129,7 +129,7 @@ user_choice=$(printf "%s\n" \
   "Play from Music directory" \
   "Shuffle Play from Music directory" \
   "Stop RofiBeats" \
-  | rofi -dmenu -config $rofi_theme_1)
+  | rofi -x11 -normal-window -dmenu -config $rofi_theme_1)
 
 echo "User choice: $user_choice"
 

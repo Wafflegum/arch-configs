@@ -1,0 +1,7 @@
+* {{
+    wofi-text:     {cursor};
+    wofi-fg:       {foreground};
+    wofi-accent:   {color9};
+    wofi-bg-input: {background}1F;
+    wofi-bg-sel:   {background}33;
+}}
